@@ -16,7 +16,7 @@ for alpha, label, color, steps in [(0.85, "settles", "tab:blue", 400),
     ax1.plot(path[:, 0], path[:, 1], color=color, label=f"{label} (alpha={alpha:.3f})")
 
 
-ax1.plot(0, 0, "k*", markersize=12, label="equilibrium")
+
 ax1.set_aspect("equal")
 ax1.set_title("Simultaneous Gradient Play", fontweight="bold")
 ax1.set_xlabel(r"Attacker $x$")
@@ -32,14 +32,16 @@ ax2.axvline(A_STAR, color="tab:orange", label=rf"$\alpha^*$ = {A_STAR:.3f}")
 ax2.set_title("How much Adversity\nStops Training From Settling?", fontweight="bold")
 ax2.set_xlabel(r"Rotational share $\alpha$  ($\mu = 1-\alpha$)")
 ax2.set_ylabel(r"Distance multiplier per step, $|c|$")
-ax2.legend(prop={"weight": "bold"}, loc="center left")
-ax2.set_ylim(0.89, 1.01)
-ax2.axhspan(0.89, 1.0, color="tab:blue", alpha=0.08)    # settles zone
-ax2.axhspan(1.0, 1.01, color="tab:red", alpha=0.12)     # spirals-out zone
-ax2.text(0.03, 0.905, "below 1: distance shrinks every step → training settles",
-         fontsize=9, color="tab:blue")
-ax2.text(0.03, 1.003, "above 1: distance grows → spirals out", fontsize=9, color="tab:red")
+ax2.legend(prop={"weight": "bold"}, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=1)
+ax2.set_ylim(0.89, 1.015)                                  # a taller red band, so its label fits
+ax2.axhspan(0.89, 1.0, color="tab:blue", alpha=0.08)
+ax2.axhspan(1.0, 1.015, color="tab:red", alpha=0.12)
 
+
+ax2.text(0.0, 1.0075, r"$|c| \geq 1$: never settles → cycles or spirals out",
+         fontsize=10, fontweight="bold", color="tab:red", va="center")
+ax2.text(0.0, 0.975, r"$|c| < 1$: distance shrinks every step" + "\n" + "→ training settles",
+         fontsize=10, fontweight="bold", color="tab:blue")
 fig.tight_layout()
 fig.savefig("figures/e1_rotation_sweep.png", dpi=300)
 plt.show()
