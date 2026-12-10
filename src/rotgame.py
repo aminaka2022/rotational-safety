@@ -15,6 +15,11 @@ class Game:
 
         return self.mu*(y - self.y_star) + self.alpha*(x - self.x_star)
 
+    def exploitability(self, y):
+        if self.mu <= 0:
+            return float("inf")          # pure rotation: the best attack is unbounded
+        else : return  (self.mu**2 + self.alpha**2)/(2*self.mu)*(y-self.y_star)**2
+
 
 def run(game, x0, y0, eta, steps):
         x, y = x0, y0
@@ -39,4 +44,8 @@ if __name__ == "__main__":                   # like: public static void main
         p = run(Game(0.5), 1.0, 0.0, 0.1, 200)
         print(p[-1])                       # last position: should be close to (0, 0)
         q = run(Game(1.0), 1.0, 0.0, 0.1, 200)
-        print(q[-1])                       # pure rotation: should be FARTHER than 1 from (0, 0)
+        print(q[-1])     # pure rotation: should be FARTHER than 1 from (0, 0)
+
+        g = Game(0.5)
+        print(g.exploitability(0.0))   # should be 0.0
+        print(g.exploitability(1.0))   # by hand: (0.25 + 0.25) / (2 * 0.5) * 1 = 0.5
