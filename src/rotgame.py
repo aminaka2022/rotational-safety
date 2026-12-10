@@ -1,12 +1,12 @@
 import numpy as np
 
 class Game:
-    def __init__(self, alpha, mu=None, x_star=0.0, y_star=0.0):
+    def __init__(self, alpha, mu=None, lam=0.0, x_star=0.0, y_star=0.0):
         self.alpha = alpha
         self.mu = (1 - alpha) if mu is None else mu
         self.x_star = x_star
         self.y_star = y_star
-        self.lam = 0.0
+        self.lam = lam
 
     def grad_x(self, x, y):
 
