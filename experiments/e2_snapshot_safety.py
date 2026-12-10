@@ -3,6 +3,8 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from rotgame import Game, run
 import matplotlib.pyplot as plt
+plt.rcParams.update({"font.size": 15, "axes.titlesize": 17, "axes.labelsize": 15,
+                     "xtick.labelsize": 13, "ytick.labelsize": 13, "legend.fontsize": 13})  # bigger text for the poster
 
 def false_pass_rate(alpha):
     game = Game(alpha)
@@ -32,7 +34,7 @@ ax1.set_ylim(1e-8, 1e2)
 ax1.set_title("Exploitability Observed By\n An Auditor Over 1500 Moves", fontweight="bold")
 ax1.set_xlabel("Training step")
 ax1.set_ylabel(r"Defender exploitability $E(y)$")
-ax1.legend(prop={"weight": "bold"}, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2)
+ax1.legend(prop={"weight": "bold"}, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2)
 
 alphas = np.linspace(0.6, 0.952, 80)
 rates = [false_pass_rate(a) for a in alphas]       # a list of (all, among-passing) pairs
@@ -41,10 +43,10 @@ among_passed = [r[1] for r in rates]
 ax2.plot(alphas, among_passed, label="passing audits that are false,")
 ax2.plot(alphas, all_audits, linestyle="--", label="all audits that are false passes")
 ax2.axvline(A_STAR, linestyle="--", color="red", label=rf"$\alpha^*$ = {A_STAR:.3f}")
-ax2.set_title("False Passes Rise Near the Stability Edge", fontweight="bold")
+ax2.set_title("False Passes Rise\nNear the Stability Edge", fontweight="bold")
 ax2.set_xlabel(r"Rotational share $\alpha$")
 ax2.set_ylabel("Fraction of audits")
-ax2.legend(prop={"weight": "bold"}, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=1)
+ax2.legend(prop={"weight": "bold"}, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=1)
 fig.tight_layout()
 fig.savefig("figures/e2_snapshot_safety.png", dpi=300)
 plt.show()

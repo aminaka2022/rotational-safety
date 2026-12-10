@@ -2,6 +2,8 @@ import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams.update({"font.size": 15, "axes.titlesize": 17, "axes.labelsize": 15,
+                     "xtick.labelsize": 13, "ytick.labelsize": 13, "legend.fontsize": 13})  # bigger text for the poster
 from rotgame import Game, run
 
 ETA, STEPS, LAM = 0.1, 1200, 0.1
@@ -28,8 +30,8 @@ ax.axhline(bias, linestyle=":", color="tab:red", label="regularization bias")
 ax.set_xlabel("Training step")
 ax.set_ylabel("Distance to true equilibrium")
 ax.set_title("Pure rotation: which update rules settle?", fontweight="bold")
-ax.set_ylim(1e-3, 1e3)
-ax.legend(prop={"weight": "bold"})
+ax.set_ylim(1e-3, 1e5)  # headroom so the legend sits above the curves
+ax.legend(prop={"weight": "bold", "size": 12}, loc="upper left", ncol=2)
 fig.tight_layout()
 fig.savefig("figures/e3_safeguards.png", dpi=300)
 plt.show()
